@@ -1,6 +1,6 @@
 ---
 name: nvio-campaign
-description: Usa el MCP de NVIO para consultar campañas, redactar correos con el estilo de cada cuenta, crear borradores y preparar o registrar plantillas editables GrapesJS desde MJML, con personalización Gonja para cada destinatario.
+description: Usa el MCP de NVIO para consultar campañas, redactar correos con el estilo de cada cuenta, crear borradores y leer, crear o reescribir plantillas GrapesJS en MJML con personalización Gonja.
 ---
 
 ## Conexión a NVIO
@@ -20,6 +20,10 @@ Si falta, ofrece aprender de las últimas diez plantillas, de su web, de ambas f
 1. A partir del encargo, escribe MJML y un cuerpo de texto. Usa las imágenes ya preparadas como URLs HTTPS y conserva las expresiones Gonja. Consulta [cómo construir y personalizar una plantilla](references/template.md).
 2. Si el MCP anuncia `preview_template`, envía el MJML y el texto con el `clientId` elegido. Muestra enseguida el enlace temporal al usuario para revisarlo con su sesión de NVIO. El MCP personaliza el correo con un perfil al azar de esa cuenta. Si la herramienta queda fuera del catálogo, compila localmente y revisa con datos de ejemplo.
 3. Si el usuario pidió guardarla y la conexión anuncia `register_template`, envía la fuente MJML y el texto con el nombre acordado. Mantén el mismo `request_id` si hay que reintentar la misma alta. Entrega el enlace de edición `edit_url` y la vista previa `preview_url` si la captura está lista. Si el usuario pide una revisión visual, abre la imagen generada y comprueba el resultado. Cuando la herramienta no esté disponible, entrega la plantilla compilada para revisión.
+
+Para modificar una plantilla existente, resuelve su ID con `list_templates` si hace falta. Usa `get_template` para leer el MJML, el texto y la revisión. Aplica los cambios solicitados y, si el usuario ha pedido guardarlos en esa plantilla, llama a `rewrite_template` con `template_id`, la `revision` leída, el nombre, el MJML completo, `txt_body` y un `request_id` nuevo. Conserva los elementos y las sustituciones ajenos al cambio. Si solo se recupera HTML y el cambio exige reconstruir el diseño en MJML, explica la diferencia y pide confirmación antes de reemplazarlo.
+
+Si la revisión ha cambiado, vuelve a leerla y verifica cómo encaja el cambio solicitado. Devuelve `edit_url` y `preview_url` de la nueva versión. Si `thumbnail_status` es `pending`, puedes repetir exactamente la misma operación para completar la miniatura con el mismo `request_id` y la revisión original.
 
 [Contrato de la biblioteca y del editor](https://github.com/nvio/nvio_ai/blob/main/GUIA_PLANTILLAS_GRAPESJS.md), [personalización de NVIO](https://github.com/nvio/nvio_ai/blob/main/GUIA_PLANTILLAS.md).
 

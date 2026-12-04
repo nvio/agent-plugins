@@ -1,6 +1,6 @@
 {
   "name": "nvio",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "Consulta NVIO, prepara campañas en borrador y solicita pruebas de correo.",
   "skills": "./skills",
   "mcpServers": "./.mcp.json",
