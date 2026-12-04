@@ -1,6 +1,6 @@
 ---
 name: nvio-campaign
-description: Usa el MCP de NVIO para consultar campañas, redactar correos con el estilo de cada cuenta, crear borradores y leer, crear o reescribir plantillas GrapesJS en MJML con personalización Gonja.
+description: Usa el MCP de NVIO para consultar campañas, reutilizar o subir imágenes a la galería, redactar correos con el estilo de cada cuenta y preparar borradores y plantillas GrapesJS en MJML.
 ---
 
 ## Conexión a NVIO
@@ -14,6 +14,13 @@ description: Usa el MCP de NVIO para consultar campañas, redactar correos con e
 Antes de proponer un asunto, texto o diseño de correo, aplica el estilo de la cuenta. Usa la raíz del proyecto y el ID exacto de NVIO para buscar `.nvio/<clientId>/cliente_style.MD`. Si existe y el ID coincide, léelo y aplica sus pautas.
 
 Si falta, ofrece aprender de las últimas diez plantillas, de su web, de ambas fuentes o continuar con las pautas del encargo. Espera la elección antes de proponer el correo. Si el usuario responde con una URL o un dominio, usa la web como fuente elegida. En ese mismo turno aprende de la fuente, guarda y verifica el fichero, e indica su ruta antes de entregar la propuesta. Si el usuario elige continuar con las pautas del encargo, redacta directamente. [Procedimiento y formato](references/cliente-style.md).
+
+## Imágenes de la galería
+
+- Si el usuario se refiere a una imagen de NVIO, búscala con `list_images` en la cuenta elegida. Puedes buscar por título, descripción o nombre del archivo. Usa `next_after_id` aunque la página esté vacía si la búsqueda sigue truncada. `get_image` devuelve por ID la imagen y su URL.
+- Si abres una imagen sin descripción y el usuario ha autorizado guardar descripciones, puedes describirla con tu capacidad visual y llamar a `set_image_description`. Añade solo rasgos visibles que ayuden a encontrarla después. La herramienta conserva una descripción que ya exista.
+- Si el usuario pide subir una imagen local a NVIO, llama a `upload_image` con su título, la descripción si consta y un `request_id`. Si puedes leer el archivo local, calcula SHA-256 y envíalo como `sha256`. Usa `curl --fail-with-body --upload-file RUTA_DEL_ARCHIVO -H "Authorization: Bearer TOKEN_DE_SUBIDA" URL_DE_SUBIDA` (`curl.exe` en PowerShell), con el archivo local, `upload_token` y `upload_url` de la respuesta. Si careces de terminal, facilita el `browser_url` al usuario para que seleccione el archivo. El permiso dura diez minutos. Admite PNG, JPEG, GIF y WebP de hasta 10 MiB.
+- Usa el campo `url` de la imagen guardada como `src` de `<mj-image>`. Conserva todos los parámetros de Firebase Storage y escribe los caracteres `&` como `&amp;` en MJML. Si falla la comunicación, reintenta con el mismo archivo, metadatos y `request_id`.
 
 ## Plantillas GrapesJS
 
