@@ -65,16 +65,16 @@ Para enlaces personalizados usa un destino HTTPS de confianza con dominio fijo. 
 | `https://fl.nvio.ai/u/{{c}}/{{p}}` | Abre la gestión de la baja. NVIO añade su enlace de gestión al pie del correo comercial. |
 | `https://fl.nvio.ai/u/{{c}}/{{p}}?confirmed=true` | Ejecuta la baja general del perfil. |
 
-La baja de una lista con `?confirmed=true&list=…` era una propuesta. El código de la ruta aplica la baja general del perfil en esa cuenta, con independencia del parámetro `list`. Las rutas de confirmación y baja directa cambian datos del perfil. Comprueba su estructura con datos ficticios sin abrir las URLs.
+La ruta de baja directa aplica la baja general del perfil en la cuenta. Las rutas de confirmación y baja directa cambian datos del perfil. Comprueba su estructura con datos ficticios sin abrir las URLs.
 
 El compilador MCP exige URLs fijas en los atributos MJML, incluido `href`. Para diseñar una plantilla con enlaces dinámicos, entrega las expresiones al usuario para configurarlas en el editor de NVIO. Conserva los enlaces dinámicos de una plantilla existente al preparar cambios y avisa si el guardado por MCP los rechaza.
 
 ### Carrito abandonado
 
-- `{{ abandoned_cart }}` inserta el bloque HTML de productos, con imagen, título y precio, en un envío con carrito asociado al perfil.
-- `{{ abandoned_cart_url }}` inserta la URL para recuperar el checkout. La forma `abandoned_cart_utl` es una errata de la guía anterior.
+- `{{ abandoned_cart }}` inserta el bloque HTML de productos, con título, precio e imagen cuando está disponible.
+- `{{ abandoned_cart_url }}` devuelve la URL de recuperación del checkout. Úsala como destino del botón de recuperación; el bloque de productos carece de ese botón.
 
-El listener detecta estos marcadores literalmente en el cuerpo HTML. Conserva las expresiones exactas. El guardado por MCP exige `| escape` para las sustituciones HTML, así que el bloque de carrito literal se configura en el editor de NVIO. Valida el recorrido con un carrito de prueba cuando corresponda.
+El listener detecta cada marcador por separado en el cuerpo HTML. Conserva las expresiones exactas, sin filtros. Un marcador usado solo en texto plano no activa la carga de datos. El guardado por MCP exige `| escape` para las sustituciones HTML, así que el bloque de carrito literal se configura en el editor de NVIO. Valida el recorrido con un carrito de prueba cuando corresponda.
 
 ## Compilar y revisar
 

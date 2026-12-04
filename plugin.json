@@ -1,6 +1,6 @@
 {
   "name": "nvio",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Consulta NVIO, prepara campañas en borrador y solicita pruebas de correo.",
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "displayName": "NVIO",
