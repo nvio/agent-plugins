@@ -1,0 +1,34 @@
+---
+name: nvio-campaign
+description: Usa el MCP de NVIO para consultar campañas, crear borradores y preparar o registrar plantillas editables GrapesJS desde MJML, con personalización Gonja para cada destinatario.
+---
+
+## Conexión a NVIO
+
+- Si el agente ya tiene el MCP configurado, llama a `list_accounts`. Usa un `clientId` concedido y las herramientas que anuncia para esa cuenta. Envía el ID explícitamente en cada operación. Si hay varias cuentas, usa la que el usuario haya indicado para esa operación.
+- Si falta la conexión, indica al usuario que habilite el conector NVIO en su aplicación y apruebe en el navegador. Si trabaja desde un checkout del proyecto, puede usar `go run ./cmd/nvio-poc-agent -remote -tools list_accounts`. Consulta la [guía de instalación](https://mcp.nvio.ai/instalar).
+- Para consultar campañas usa `list_recent_campaigns`. Sigue `next_after_id` con `after_id` al paginar listas, segmentos y flows. Si NVIO anuncia `get_campaign_stats`, úsala con el ID exacto de la campaña.
+
+## Estilo de la cuenta
+
+Antes de redactar o diseñar una campaña o un correo, lee `.nvio/<clientId>/cliente_style.MD` del proyecto y aplica sus pautas si el ID coincide con la cuenta elegida. Si falta, pregunta si el usuario quiere aprender el estilo de las últimas diez plantillas, de la web que indique, de ambas fuentes o seguir con las pautas del encargo. Aprende solo de las fuentes elegidas y genera el fichero para reutilizarlo. [Procedimiento y formato](references/cliente-style.md).
+
+## Plantillas GrapesJS
+
+1. A partir del encargo, escribe MJML y un cuerpo de texto. Usa las imágenes ya preparadas como URLs HTTPS y conserva las expresiones Gonja. Consulta [cómo construir y personalizar una plantilla](references/template.md).
+2. Si el MCP anuncia `preview_template`, envía el MJML y el texto con el `clientId` elegido. Muestra enseguida el enlace temporal al usuario para revisarlo con su sesión de NVIO. El MCP personaliza el correo con un perfil al azar de esa cuenta. Si la herramienta queda fuera del catálogo, compila localmente y revisa con datos de ejemplo.
+3. Si el usuario pidió guardarla y la conexión anuncia `register_template`, envía la fuente MJML y el texto con el nombre acordado. Mantén el mismo `request_id` si hay que reintentar la misma alta. Entrega el enlace de edición `edit_url` y la vista previa `preview_url` si la captura está lista. Si el usuario pide una revisión visual, abre la imagen generada y comprueba el resultado. Cuando la herramienta no esté disponible, entrega la plantilla compilada para revisión.
+
+[Contrato de la biblioteca y del editor](https://github.com/nvio/nvio_ai/blob/main/GUIA_PLANTILLAS_GRAPESJS.md), [personalización de NVIO](https://github.com/nvio/nvio_ai/blob/main/GUIA_PLANTILLAS.md).
+
+## Borradores de campaña
+
+- Si el usuario pide guardar una campaña, usa `create_campaign_draft` en la cuenta indicada. Puedes crearla con solo el nombre. Si te da la audiencia, resuelve los IDs de listas y segmentos con el catálogo de esa cuenta y pásalos en `include` y `exclude`.
+- Reutiliza el ID exacto de la plantilla en la que se está trabajando. Si todavía no tienes el ID, llama a `list_templates` en esa cuenta y busca por nombre o fecha de edición. Usa `next_after_id` para seguir paginando. Pide confirmación si varias plantillas encajan.
+- Para añadir el correo, pasa `delivery` con `template_id` de una plantilla GrapesJS existente de esa cuenta, `subject`, `sender_name`, `sender_email` y, opcionalmente, `preheader`. Si falta alguno de los datos del correo, puedes dejar el borrador listo para completarlo en el editor.
+- Usa el mismo `request_id` al reintentar una misma alta. Devuelve el `edit_url` y explica qué falta completar. La programación y el envío se realizan manualmente en NVIO.
+
+
+## Correo de prueba
+
+Si el usuario solicita enviar una prueba y la cuenta anuncia `send_campaign_test`, usa `clientId`, `campaign_id` y un `request_id` estable. Pasa `delivery_id` si hay varias variantes o si ya lo tienes del alta. NVIO usa una muestra de la cuenta para personalizar el correo y lo dirige al correo verificado de la persona que conectó el agente. `queued` indica encolado. Si el resultado queda sin confirmar, comprueba con el usuario antes de solicitar otra prueba.

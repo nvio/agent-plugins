@@ -1,0 +1,14 @@
+{
+  "name": "nvio",
+  "version": "1.3.1",
+  "description": "Consulta NVIO, prepara campañas en borrador y solicita pruebas de correo.",
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "displayName": "NVIO",
+  "logo": "assets/nvio.png",
+  "author": {
+    "name": "NVIO"
+  },
+  "suggestedPrompts": [
+    "Lista mis cuentas de NVIO"
+  ]
+}

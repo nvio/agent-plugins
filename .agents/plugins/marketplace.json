@@ -1,0 +1,20 @@
+{
+  "name": "nvio-tools",
+  "interface": {
+    "displayName": "NVIO"
+  },
+  "plugins": [
+    {
+      "name": "nvio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nvio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
