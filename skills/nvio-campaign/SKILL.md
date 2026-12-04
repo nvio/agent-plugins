@@ -1,6 +1,6 @@
 ---
 name: nvio-campaign
-description: Usa el MCP de NVIO para consultar campañas, crear borradores y preparar o registrar plantillas editables GrapesJS desde MJML, con personalización Gonja para cada destinatario.
+description: Usa el MCP de NVIO para consultar campañas, redactar correos con el estilo de cada cuenta, crear borradores y preparar o registrar plantillas editables GrapesJS desde MJML, con personalización Gonja para cada destinatario.
 ---
 
 ## Conexión a NVIO
@@ -11,7 +11,9 @@ description: Usa el MCP de NVIO para consultar campañas, crear borradores y pre
 
 ## Estilo de la cuenta
 
-Antes de redactar o diseñar una campaña o un correo, lee `.nvio/<clientId>/cliente_style.MD` del proyecto y aplica sus pautas si el ID coincide con la cuenta elegida. Si falta, pregunta si el usuario quiere aprender el estilo de las últimas diez plantillas, de la web que indique, de ambas fuentes o seguir con las pautas del encargo. Aprende solo de las fuentes elegidas y genera el fichero para reutilizarlo. [Procedimiento y formato](references/cliente-style.md).
+Antes de proponer un asunto, texto o diseño de correo, aplica el estilo de la cuenta. Usa la raíz del proyecto y el ID exacto de NVIO para buscar `.nvio/<clientId>/cliente_style.MD`. Si existe y el ID coincide, léelo y aplica sus pautas.
+
+Si falta, ofrece aprender de las últimas diez plantillas, de su web, de ambas fuentes o continuar con las pautas del encargo. Espera la elección antes de proponer el correo. Si el usuario responde con una URL o un dominio, usa la web como fuente elegida. En ese mismo turno aprende de la fuente, guarda y verifica el fichero, e indica su ruta antes de entregar la propuesta. Si el usuario elige continuar con las pautas del encargo, redacta directamente. [Procedimiento y formato](references/cliente-style.md).
 
 ## Plantillas GrapesJS
 
