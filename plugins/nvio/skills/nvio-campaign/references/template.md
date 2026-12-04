@@ -13,7 +13,7 @@ NVIO usa Gonja. Escribe `{{ expresión }}` para insertar un valor y `{% ... %}` 
 | `system` | `system.mail_id` y `system.server`, disponibles en el listener de envío. |
 | `delivery` y `additional_data` | Datos del envío y de la integración. Usa las propiedades que aporte el flujo concreto. |
 
-El listener admite condicionales y bucles. Un bucle como `{% for item in additional_data.items %}…{% endfor %}` requiere que ese envío aporte una lista `items`. El MCP actual de vista previa y guardado admite `if` y los filtros `default`, `escape`, `lower` y `upper`. Su vista previa aporta el contexto `profile`. Los datos de cuenta, sistema, carrito y seguimiento corresponden al envío y requieren validación en ese recorrido. En texto interpolado dentro de HTML termina cada expresión con `| escape`.
+El MCP admite condicionales `if`, bucles `for` sobre listas de datos y los filtros `default`, `escape`, `lower` y `upper`. Un bucle como `{% for item in additional_data.items %}…{% endfor %}` requiere que el envío aporte una lista `items`. Para probarlo, pasa esa lista de ejemplo en `additional_data` de `preview_template`. También puedes pasar `delivery` y `campaign_id` de ejemplo. La vista usa los campos solicitados del perfil de muestra y de la cuenta autorizada, y valores de prueba para `system` y el carrito. En texto interpolado dentro de HTML termina cada expresión con `| escape`, con la excepción del marcador de bloque de carrito.
 
 ### Ejemplos con Gonja
 
@@ -67,14 +67,14 @@ Para enlaces personalizados usa un destino HTTPS de confianza con dominio fijo. 
 
 La ruta de baja directa aplica la baja general del perfil en la cuenta. Las rutas de confirmación y baja directa cambian datos del perfil. Comprueba su estructura con datos ficticios sin abrir las URLs.
 
-El compilador MCP exige URLs fijas en los atributos MJML, incluido `href`. Para diseñar una plantilla con enlaces dinámicos, entrega las expresiones al usuario para configurarlas en el editor de NVIO. Conserva los enlaces dinámicos de una plantilla existente al preparar cambios y avisa si el guardado por MCP los rechaza.
+El MCP admite estas variables en `href` con un dominio HTTPS fijo. El resto de los atributos, como `src`, usan URLs fijas. Para el checkout, usa `{{ abandoned_cart_url }}` como valor completo de `href`. En la vista previa, los enlaces están desactivados y el destino renderizado se puede inspeccionar en el título del enlace.
 
 ### Carrito abandonado
 
 - `{{ abandoned_cart }}` inserta el bloque HTML de productos, con título, precio e imagen cuando está disponible.
 - `{{ abandoned_cart_url }}` devuelve la URL de recuperación del checkout. Úsala como destino del botón de recuperación; el bloque de productos carece de ese botón.
 
-El listener detecta cada marcador por separado en el cuerpo HTML. Conserva las expresiones exactas, sin filtros. Un marcador usado solo en texto plano no activa la carga de datos. El guardado por MCP exige `| escape` para las sustituciones HTML, así que el bloque de carrito literal se configura en el editor de NVIO. Valida el recorrido con un carrito de prueba cuando corresponda.
+El listener detecta cada marcador por separado en el cuerpo HTML. Conserva las expresiones exactas, sin filtros. Un marcador usado solo en texto plano no activa la carga de datos. En el diseño usa `<mj-text>{{ abandoned_cart }}</mj-text>` para los productos y `<mj-button href="{{ abandoned_cart_url }}">Recuperar carrito</mj-button>` para el botón. `preview_template` muestra productos y enlace ficticios e indica `cart_source: example`. Valida el recorrido de envío con un carrito de prueba cuando el usuario lo solicite.
 
 ## Compilar y revisar
 
