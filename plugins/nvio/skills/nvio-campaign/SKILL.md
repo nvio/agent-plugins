@@ -24,7 +24,7 @@ Si falta, ofrece aprender de las últimas diez plantillas, de su web, de ambas f
 
 ## Plantillas GrapesJS
 
-1. A partir del encargo, escribe MJML y un cuerpo de texto. Usa las imágenes ya preparadas como URLs HTTPS y conserva las expresiones Gonja. Consulta [cómo construir y personalizar una plantilla](references/template.md).
+1. A partir del encargo, escribe MJML y un cuerpo de texto. Usa imágenes HTTPS y consulta [la guía de campos Gonja, enlaces, carrito y pruebas](references/template.md) antes de incorporar sustituciones. Comprueba qué expresiones admite la vista previa y el guardado del MCP.
 2. Si el MCP anuncia `preview_template`, envía el MJML y el texto con el `clientId` elegido. Muestra enseguida el enlace temporal al usuario para revisarlo con su sesión de NVIO. El MCP personaliza el correo con un perfil al azar de esa cuenta. Si la herramienta queda fuera del catálogo, compila localmente y revisa con datos de ejemplo.
 3. Si el usuario pidió guardarla y la conexión anuncia `register_template`, envía la fuente MJML y el texto con el nombre acordado. Mantén el mismo `request_id` si hay que reintentar la misma alta. Entrega el enlace de edición `edit_url` y la vista previa `preview_url` si la captura está lista. Si el usuario pide una revisión visual, abre la imagen generada y comprueba el resultado. Cuando la herramienta no esté disponible, entrega la plantilla compilada para revisión.
 
